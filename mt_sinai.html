@@ -48,45 +48,14 @@
 								<!-- Table of Contents -->
 								<h2>Table of Contents</h2>
 								<ul>
-								<li><a href="#objective">Objective</a></li>
 								<li><a href="#executive_summary">Executive Summary</a></li>
 								<li><a href="#dataset_overview">Data Set Overview</a></li>
 								<li><a href="#data_cleaning_and_Preprocessing">Data Cleaning and Preprocessing</a></li>
-								<li><a href="#exploratory_data_analysis">Exploratory Data Analysis</a></li>
-								<li><a href="#feature_engineering_and_selection">Feature Engineering and Selection</a></li>
-								<li><a href="#model_development">Model Development</a></li>
-								<li><a href="#model_evaluation">Model Evaluation</a></li>
 								<li><a href="#conclusion">Conclusion</a></li>
-								<li><a href="#references">References</a></li>
 								</ul>
 
 								<!-- Text stuff -->
-								<section id="objective">
-									<h2>Objective</h2>
-									<p>The objective of this project was to develop and evaluate a machine learning model capable of
-										accurately classifying fetal health as Normal, Suspect, or
-										Pathological using cardiotocography (CTG) measurements. To achieve this
-										objective, multiple supervised learning algorithms were trained and compared using a publicly
-										available dataset from the UCI Machine Learning Repository.
-									</p>
-
-									<p><strong>Specific objectives included:</strong></p>
-
-									<ul>
-										<li>Preparing the dataset through data cleaning, duplicate removal, feature selection, and handling of missing values.</li>
-										<li>Identifying and removing redundant or highly correlated features to improve model efficiency and reduce multicollinearity.</li>
-										<li>Training and comparing Logistic Regression, Decision Tree, Random Forest, Support Vector Machine (SVM), and Neural Network classifiers.</li>
-										<li>Optimizing the best-performing model using hyperparameter tuning with five-fold cross-validation.</li>
-										<li>Evaluating model performance using accuracy, precision, recall, F1-score, confusion matrices, and ROC curves while accounting for class imbalance through macro-averaged metrics.</li>
-										<li>Selecting a final model that provides both high predictive performance and practical interpretability for potential clinical decision support.</li>
-									</ul>
-
-									<p>
-										The ultimate goal was to determine whether machine learning could reliably assist in the
-										automated classification of fetal health, thereby supporting clinicians in identifying
-										pregnancies that may require additional monitoring or intervention.</p>
-									<hr />
-								</section>
+								
 
 								<section id="executive_summary">
 									<h2>Executive Summary</h2>
@@ -456,213 +425,7 @@
 									<hr />
 								</section>
 
-								<section id="exploratory_data_analysis">
-									<h2>Exploratory Data Analysis</h2>
-									
-										<p>The figure below shows the distribution of each of the features.  
-											LBE, LB, ASTV, and Mean appear to have a normal distribution, while the other 
-											non categorical features appear to be skewed right. The NSP distribution shows that there are significantly 
-											more NSP = 1 (normal) instances than there are NSP = 2 (suspect) or NSP = 3 
-											(pathological) instances. This is because most fetuses are healthy.</p>
-										<h3 style="text-align: center;">Histograms of Distributions</h3>
-										<span class="image fit"><img src="images/Cardio1.png" alt="" /></span>
-									
-									<hr />
-								</section>
-
-								<section id="feature_engineering_and_selection">
-									<h2>Feature Engineering and Selection</h2>
-									<p>First, the columns “FileName”, “Date”, “SegFile”, “b”, and “e” 
-										were dropped because they are not physiological measurements. 
-										Then, features with a correlation less than 0.05 were dropped. 
-										These features were “Nzeros”, “Nmax”, and “Max.” Then, feature 
-										pairs with a correlation coefficient greater than 0.8 were evaluated, 
-										and one feature from each highly correlated pair was removed. The 
-										features removed were “Width”, “Mode”, and “Median.” The DR feature was removed
-										due to the fact that all values of that feature were zero. The variance
-										feature was removed because after careful examination, some of the values
-										appeared to be unrealistic. Because the legitimacy of the variance values
-										were brought into question, the feature was removed. 
-									</p>
-									<hr />
-								</section>
-
-								<section id="model_development">
-									<h2>Model Development</h2>
-									<p>The data was then split into training and testing datasets with 
-										80% of the data for training and 20% for testing. The data was 
-										stratified based on the target feature to ensure that the proportions 
-										of classes 1, 2, and 3 were consistent across both the training and 
-										testing datasets. Outliers were reviewed with box plots, and then more
-										closely reviewed by examining specific data entries. It was determined
-										that all outliers were based on real data, so no outliers were removed.</p>
-
-										<h3 style="text-align: center;">Boxplots of Features</h3>
-										<span class="image fit"><img src="images/boxplot.png" alt="" /></span>
-
-									<p>
-									Five classification models were trained and evaluated using the same training 
-									and testing data. The models chosen fore comparison were Logistic Regression, 
-									Decision Tree, Random Forest, SVM, and Nerual Network. The Decision Tree and Random 
-									Forest were trained on the raw data while
-									Logistic regression, SVM, and Neural Networks were all trained on standardized data. 
-									standardized data. 
-									Because the dataset 
-									contained class imbalance, Macro F1-score 
-									was used alongside accuracy to compare model performance. 
-
-									
-									</p>
 								
-
-									
-				
-								<!-- Model Comparison Table -->
-								<h3 style="text-align: center;">Model Comparison</h3>
-
-								<div class="table-wrapper">
-									<table class="alt">
-										<thead>
-											<tr>
-												<th>Model</th>
-												<th>Accuracy</th>
-												<th>Macro F1</th>
-												<th>Reason for considering the model</th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr>
-												<td>Logistic Regression</td>
-												<td>97.9%</td>
-												<td>0.967</td>
-												<td>Simple, interpretable baseline</td>
-											</tr>
-											<tr>
-												<td>Decision Tree</td>
-												<td>97.9%</td>
-												<td>0.966</td>
-												<td>Easy to visualize and explain</td>
-											</tr>
-											<tr>
-												<td><strong>Random Forest</strong></td>
-												<td><strong>98.1%</strong></td>
-												<td><strong>0.970</strong></td>
-												<td><strong>Strong ensemble method that often performs well</strong></td>
-											</tr>
-											<tr>
-												<td>SVM</td>
-												<td>98.6%</td>
-												<td>0.976</td>
-												<td>Effective for many classification problems</td>
-											</tr>
-											<tr>
-												<td>Neural Network</td>
-												<td>98.1%</td>
-												<td>0.970</td>
-												<td>Can capture more complex relationships</td>
-											</tr>
-										</tbody>
-									</table>
-								</div>
-
-								
-
-								<p> Although the SVM achieved marginally higher performance, Random Forest 
-										was selected as the final model because it provided comparable predictive 
-										performance while offering greater interpretability and computational efficiency. Hyperparameters were selected using 5-fold cross-validation on the training data. 
-									The optimized model achieved a mean cross-validation accuracy of 99.1%. When 
-									evaluated on the held-out test set, the model achieved 98.1% accuracy, indicating 
-									that it generalized well to unseen data. </p>
-
-
-								<hr />
-								</section>
-
-								<section id="model_evaluation">
-									<h2>Model Evaluation</h2>
-									<p>The final model was evaluated on a held-out test set containing 426 observations. 
-										Performance was assessed using accuracy, precision, recall, and F1-score. The model 
-										achieved an overall test accuracy of 98.12%, indicating that it correctly classified 
-										the vast majority of fetal health records. </p>
-
-
-									<h3>Random Forest Model Performance</h3>
-
-									<p><strong>Test Accuracy:</strong> 98.12%</p>
-
-									<table border="1" cellspacing="0" cellpadding="8">
-										<thead>
-											<tr>
-												<th>Class</th>
-												<th>Precision</th>
-												<th>Recall</th>
-												<th>F1-Score</th>
-												<th>Support</th>
-											</tr>
-										</thead>
-										<tbody>
-											<tr>
-												<td>1.0 (Normal)</td>
-												<td>0.99</td>
-												<td>0.99</td>
-												<td>0.99</td>
-												<td>333</td>
-											</tr>
-											<tr>
-												<td>2.0 (Suspect)</td>
-												<td>0.94</td>
-												<td>0.94</td>
-												<td>0.94</td>
-												<td>64</td>
-											</tr>
-											<tr>
-												<td>3.0 (Pathological)</td>
-												<td>1.00</td>
-												<td>0.97</td>
-												<td>0.98</td>
-												<td>29</td>
-											</tr>
-										
-									</table>
-
-									<p>The model performed exceptionally well on the Normal class, with precision, recall, and F1-score 
-										all equal to 0.99. This indicates that normal fetal health cases were identified with very high 
-										reliability. Performance on the Suspect class was lower, with precision and recall both equal to 0.94. 
-										This suggests that the model occasionally confuses suspect cases with the other classes, 
-										which is expected because suspect cases often represent an intermediate condition. For the Pathological 
-										class, the model achieved a precision of 1.00 and a recall of 0.97, resulting in an F1-score of 
-										0.98. The perfect precision indicates that all cases predicted as pathological were truly 
-										pathological, while the slightly lower recall indicates that a very small number of pathological 
-										cases were missed.</p>
-
-
-
-									<h3 style="text-align: center;">Confusion Matrix</h3>
-										<span class="image fit"><img src="images/confusion_matrix.png" alt="" /></span>
-									
-										<p> The confusion matrix indicates that no pathological cases were misclassified as normal, and no 
-											normal cases were misclassified as pathological. This demonstrates that the model effectively 
-											distinguishes between the two most clinically distinct classes, avoiding the most critical 
-											classification errors. The receiver operating characteristic (ROC) analysis demonstrated excellent 
-											discriminative performance across all classes. The area under the curve (AUC) was 0.992 for the 
-											Normal class, 0.979 for the Suspect class, and 1.000 for the Pathological class, indicating outstanding 
-											class separation, with near-perfect discrimination for pathological cases.
-
-										</p>
-
-										<h3 style="text-align: center;">ROC Curve</h3>
-										<span class="image fit"><img src="images/roc_curve.png" alt="" /></span>
-
-
-										<p>To account for class imbalance, macro-averaged metrics were also considered. The model 
-										obtained a macro-average precision of 0.98, macro-average recall of 0.96, and macro-average 
-										F1-score of 0.97, demonstrating strong and balanced performance across all three classes. Overall, 
-										the evaluation results indicate that the model is highly effective for fetal health classification, 
-										with particularly strong performance in identifying normal and pathological cases and only modestly 
-										reduced performance on suspect cases. </p>
-
-									<hr />
-								</section>
 
 								<section id="conclusion">
 									<h2>Conclusion</h2>
@@ -702,15 +465,6 @@
 										support broader adoption of machine learning for prenatal care.</p>
 									<hr />
 								</section>
-
-
-								<section id="references">
-									<h2>References</h2>
-									<p>Campos, D. & Bernardes, J. (2000). Cardiotocography [Dataset]. UCI Machine Learning 
-										Repository. https://doi.org/10.24432/C51S4N.</p>
-									<hr />
-								</section>
-
 
 
 									
