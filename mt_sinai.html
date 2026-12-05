@@ -59,40 +59,16 @@
 
 								<section id="executive_summary">
 									<h2>Executive Summary</h2>
-									<p>Cardiotocography (CTG) is a non-invasive monitoring technique used during 
-										pregnancy to evaluate fetal well-being by analyzing fetal heart rate 
-										patterns and uterine contractions. Accurate interpretation of CTG 
-										recordings is essential for identifying fetuses at risk of complications; 
-										however, manual interpretation can be subjective and may vary among clinicians. 
-										Machine learning offers the potential to improve diagnostic consistency by 
-										automatically classifying fetal health based on physiological measurements.</p>
-
-										This project developed and evaluated multiple supervised machine learning models 
-										to classify fetal health as Normal, Suspect, or Pathological using the 
-										Cardiotocography dataset from the UCI Machine Learning Repository. The dataset 
-										underwent extensive preprocessing, including removal of incomplete and duplicate 
-										records, elimination of redundant and highly correlated features, and evaluation 
-										of potential outliers. Five classification algorithms—Logistic Regression, 
-										Decision Tree, Random Forest, Support Vector Machine (SVM), and Neural 
-										Network—were trained and compared using a consistent train-test split and 
-										appropriate preprocessing techniques. </p>
-
-										Model performance was evaluated using accuracy, precision, recall, F1-score, 
-										receiver operating characteristic (ROC) curves, and macro-averaged metrics to 
-										account for class imbalance. Although the SVM achieved slightly higher overall 
-										performance during comparison, the Random Forest model was selected as the final 
-										model because it provided nearly identical predictive performance while offering 
-										greater interpretability and computational efficiency. Hyperparameter 
-										optimization using five-fold cross-validation resulted in a mean validation 
-										accuracy of 99.1%. </p>
-
-										The final Random Forest model achieved a test accuracy of 98.1%, a macro-average 
-										F1-score of 0.97, and excellent discrimination across all classes, with ROC AUC 
-										values of 0.992 for the Normal class, 0.979 for the Suspect class, and 1.000 for 
-										the Pathological class. The model demonstrated particularly strong performance 
-										in distinguishing normal and pathological fetal health, making it a promising 
-										decision-support tool for assisting clinicians in the interpretation of 
-										cardiotocography recordings. </p>
+									<p>I worked on a Mount Sinai Hospital data analysis project using inpatient discharge data from 2019–2023. 
+										I cleaned and analyzed the data using Python and pandas, then created two Tableau dashboards. The first 
+										focused on patient costs and resource utilization, including diagnoses, severity, length of stay, and costs 
+										over time. The second focused on the hospital’s financial performance, looking at revenue, total costs, net 
+										income, assets, and liabilities. The goal was to identify trends and factors affecting hospital costs and 
+										resource utilization. Although patient revenue was greater than total costs, net income can still be negative 
+										because net income accounts for additional expenses and financial items that aren't necessarily captured in the 
+										total cost variable. That's why I would look at the underlying financial statement variables before identifying the specific cause. 
+										These dashboards helped the hospital be able to understand these trends and make more informed decisions.
+									</p>
 
 
 									<hr />
